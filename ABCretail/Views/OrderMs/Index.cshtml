@@ -1,0 +1,35 @@
+﻿@model IEnumerable<ABCretail.Models.OrderM>
+@{
+    ViewData["Title"] = "Orders";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Orders</h2>
+    <a class="btn btn-primary" asp-action="Create">+ New Order</a>
+</div>
+
+<table class="table table-hover align-middle">
+    <thead>
+        <tr>
+            <th>CustomerId</th>
+            <th>ProductId</th>
+            <th class="text-end">Qty</th>
+            <th>Order Date (UTC)</th>
+            <th style="width:160px;"></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var o in Model)
+        {
+            <tr>
+                <td>@o.CustomerId</td>
+                <td>@o.ProductId</td>
+                <td class="text-end">@o.Quantity</td>
+                <td>@o.OrderDate.ToString("yyyy-MM-dd HH:mm")</td>
+                <td class="text-end">
+                    <a class="btn btn-sm btn-outline-secondary" asp-action="Details" asp-route-id="@o.RowKey">Details</a>
+                    <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@o.RowKey">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

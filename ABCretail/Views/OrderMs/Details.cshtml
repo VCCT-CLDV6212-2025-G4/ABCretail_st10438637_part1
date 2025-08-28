@@ -1,0 +1,26 @@
+﻿@model ABCretail.Models.OrderM
+@{
+    ViewData["Title"] = "Order Details";
+}
+<h2>Order Details</h2>
+<hr />
+<dl class="row">
+    <dt class="col-sm-3">Order ID</dt>
+    <dd class="col-sm-9">@Model.RowKey</dd>
+
+    <dt class="col-sm-3">Customer ID</dt>
+    <dd class="col-sm-9">@Model.CustomerId</dd>
+
+    <dt class="col-sm-3">Product ID</dt>
+    <dd class="col-sm-9">@Model.ProductId</dd>
+
+    <dt class="col-sm-3">Quantity</dt>
+    <dd class="col-sm-9">@Model.Quantity</dd>
+
+    <dt class="col-sm-3">Order Date (UTC)</dt>
+    <dd class="col-sm-9">@Model.OrderDate.ToString("yyyy-MM-dd HH:mm")</dd>
+</dl>
+<div class="d-flex gap-2 mt-3">
+    <a class="btn btn-outline-danger" asp-action="Delete" asp-route-id="@Model.RowKey">Delete</a>
+    <a class="btn btn-outline-secondary" asp-action="Index">Back</a>
+</div>

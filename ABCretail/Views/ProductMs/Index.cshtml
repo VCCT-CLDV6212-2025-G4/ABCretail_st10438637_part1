@@ -1,0 +1,39 @@
+﻿@model IEnumerable<ABCretail.Models.ProductM>
+@{
+    ViewData["Title"] = "Products";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Products</h2>
+    <a class="btn btn-primary" asp-action="Create">+ New Product</a>
+</div>
+
+<table class="table table-hover align-middle">
+    <thead>
+        <tr>
+            <th>Image</th>
+            <th>Name</th>
+            <th class="text-end">Price</th>
+            <th style="width:260px;"></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>
+                    @if (!string.IsNullOrEmpty(p.ImageUrl))
+                    {
+                        <img src="@p.ImageUrl" alt="img" style="height:56px;width:auto;border-radius:8px;" />
+                    }
+                </td>
+                <td>@p.Name</td>
+                <td class="text-end">@p.Price.ToString("C")</td>
+                <td class="text-end">
+                    <a class="btn btn-sm btn-outline-secondary" asp-action="Details" asp-route-id="@p.RowKey">Details</a>
+                    <a class="btn btn-sm btn-outline-warning" asp-action="Edit" asp-route-id="@p.RowKey">Edit</a>
+                    <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@p.RowKey">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
