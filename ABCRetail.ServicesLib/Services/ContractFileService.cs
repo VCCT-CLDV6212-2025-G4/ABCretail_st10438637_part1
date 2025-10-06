@@ -62,16 +62,24 @@ namespace ABCretail.Services
                 offset += read;
             }
 
-            // Set MIME type for correct downloads
-            // Set MIME type for correct downloads
+
+            var provider = new Microsoft.AspNetCore.StaticFiles.FileExtensionContentTypeProvider();
+            var contentType = file.ContentType;
+            if (string.IsNullOrWhiteSpace(contentType) &&
+                !provider.TryGetContentType(file.FileName, out contentType))
+            {
+                contentType = "application/octet-stream";
+            }
+
             await fileClient.SetHttpHeadersAsync(new ShareFileSetHttpHeadersOptions
             {
                 HttpHeaders = new ShareFileHttpHeaders
                 {
-                    ContentType = file.ContentType
+                    ContentType = contentType
                 }
             });
             
+
 
             return fileClient.Uri.ToString();
         }
@@ -99,6 +107,62 @@ namespace ABCretail.Services
             foreach (var c in Path.GetInvalidFileNameChars())
                 filename = filename.Replace(c, '-');
             return filename.Trim();
+        }
+
+        //---------------------------------------------------------------------------------------------//
+        // Stream-based overload for Azure Files (used by Functions)
+        public async Task<string> UploadAsync(Stream content, string fileName, string contentType)
+        {
+            if (content == null) throw new ArgumentNullException(nameof(content));
+            if (string.IsNullOrWhiteSpace(fileName)) throw new ArgumentException("Missing fileName", nameof(fileName));
+
+            var ext = Path.GetExtension(fileName);
+            if (!Allowed.Contains(ext))
+                throw new ArgumentException($"File type {ext} is not allowed", nameof(fileName));
+
+            if (!content.CanSeek)
+            {
+                var copy = new MemoryStream();
+                await content.CopyToAsync(copy);
+                copy.Position = 0;
+                content = copy;
+            }
+
+            var directory = _shareClient.GetRootDirectoryClient();
+            var safeName = CleanUp(fileName);
+            var finalName = $"{Guid.NewGuid()}-{safeName}";
+            var fileClient = directory.GetFileClient(finalName);
+
+            await fileClient.CreateAsync(content.Length);
+
+            const int chunk = 4 * 1024 * 1024;
+            var buffer = new byte[chunk];
+            long offset = 0;
+            int read;
+            while ((read = await content.ReadAsync(buffer, 0, buffer.Length)) > 0)
+            {
+                using var ms = new MemoryStream(buffer, 0, read, writable: false);
+                await fileClient.UploadRangeAsync(new HttpRange(offset, read), ms);
+                offset += read;
+            }
+
+            // Choose content type: prefer provided, then infer, else octet-stream
+            if (string.IsNullOrWhiteSpace(contentType))
+            {
+                var provider = new Microsoft.AspNetCore.StaticFiles.FileExtensionContentTypeProvider();
+                if (!provider.TryGetContentType(fileName, out contentType))
+                    contentType = "application/octet-stream";
+            }
+
+            await fileClient.SetHttpHeadersAsync(new ShareFileSetHttpHeadersOptions
+            {
+                HttpHeaders = new ShareFileHttpHeaders
+                {
+                    ContentType = contentType
+                }
+            });
+            
+            return fileClient.Uri.ToString();
         }
     }
 }
