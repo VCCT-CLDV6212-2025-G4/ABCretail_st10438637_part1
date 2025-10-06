@@ -3,6 +3,7 @@ using ABCretail.Services;
 
 namespace ABCretail.Controllers
 {
+    [Route("Contracts")]
     public class ContractMsController : Controller
     {
         private readonly ContractFileService _files;
@@ -13,33 +14,40 @@ namespace ABCretail.Controllers
         }
 
         // GET: Contracts/Upload
+        [HttpGet("Upload")]
         public IActionResult Upload()
         {
             return View();
         }
 
-        // POST: Contracts/Upload
-        [HttpPost]
+        // POST: /Contracts/Upload
+        [HttpPost("Upload")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Upload(IFormFile file)
         {
-            if (file != null && file.Length > 0)
+            try
             {
-                var ext = Path.GetExtension(file.FileName).ToLowerInvariant();
-                if (ext == ".pdf" || ext == ".docx" || ext == ".txt")
+                if (file != null && file.Length > 0)
                 {
-                    await _files.UploadAsync(file);
-
-                    TempData["Ok"] = "File uploaded successfully!";
+                    var ext = Path.GetExtension(file.FileName).ToLowerInvariant();
+                    if (ext == ".pdf" || ext == ".docx" || ext == ".txt")
+                    {
+                        await _files.UploadAsync(file);
+                        TempData["Ok"] = "File uploaded successfully!";
+                    }
+                    else
+                    {
+                        TempData["Err"] = "Only .pdf, .docx and .txt files are allowed.";
+                    }
                 }
                 else
                 {
-                    TempData["Err"] = "Only .pdf, .docx and .txt files are allowed.";
+                    TempData["Err"] = "Please select a file.";
                 }
             }
-            else
+            catch (Exception ex)
             {
-                TempData["Err"] = "Please select a file.";
+                TempData["Err"] = $"Upload failed: {ex.Message}";
             }
             return RedirectToAction(nameof(Upload));
         }

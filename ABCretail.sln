@@ -1,9 +1,13 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.13.35919.96 d17.13
+VisualStudioVersion = 17.13.35919.96
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABCretail", "ABCretail\ABCretail.csproj", "{D6140C24-CF08-4B6D-8047-48D03D7B762B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FunctionApp_ABCRetail", "FunctionApp_ABCRetail\FunctionApp_ABCRetail.csproj", "{1DD933D4-7A22-4478-B624-EB1F2D837653}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABCRetail.ServicesLib", "ABCRetail.ServicesLib\ABCRetail.ServicesLib.csproj", "{4BC29896-F57A-43DC-AF86-053282BBD88E}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -15,6 +19,14 @@ Global
 		{D6140C24-CF08-4B6D-8047-48D03D7B762B}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{D6140C24-CF08-4B6D-8047-48D03D7B762B}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{D6140C24-CF08-4B6D-8047-48D03D7B762B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1DD933D4-7A22-4478-B624-EB1F2D837653}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1DD933D4-7A22-4478-B624-EB1F2D837653}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1DD933D4-7A22-4478-B624-EB1F2D837653}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1DD933D4-7A22-4478-B624-EB1F2D837653}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4BC29896-F57A-43DC-AF86-053282BBD88E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4BC29896-F57A-43DC-AF86-053282BBD88E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4BC29896-F57A-43DC-AF86-053282BBD88E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4BC29896-F57A-43DC-AF86-053282BBD88E}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

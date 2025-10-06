@@ -2,16 +2,33 @@
     ViewData["Title"] = "Upload Contract";
 }
 <h2>Upload Contract</h2>
-<p class="text-muted">Allowed: .pdf, .docx, .txt</p>
-<hr />
-<form asp-action="Upload" enctype="multipart/form-data">
-    <div class="row g-3">
-        <div class="col-md-8">
-            <input type="file" name="file" class="form-control" />
-        </div>
+
+@if (TempData["Ok"] != null)
+{
+     <div style="color:green">@TempData["Ok"]</div>
+}
+@if (TempData["Err"] != null)
+{
+     <div style="color:red">@TempData["Err"]</div>
+}
+
+<form id="contract-upload-form"
+      asp-controller="ContractMs"
+      asp-action="Upload"
+      method="post"
+      enctype="multipart/form-data"
+      novalidate>
+    @Html.AntiForgeryToken()
+
+    <div>
+        <input type="file" name="file" id="file" accept=".pdf,.doc,.docx,.txt" />
     </div>
-    <div class="mt-3 d-flex gap-2">
-        <button type="submit" class="btn btn-primary">Upload</button>
-        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">Back</a>
-    </div>
+
+    <button type="submit"
+            formaction="/Contracts/Upload"
+            formmethod="post"
+            formenctype="multipart/form-data">
+        Upload
+    </button>
 </form>
+<!-- Views/ContractMs/Upload.cshtml -->

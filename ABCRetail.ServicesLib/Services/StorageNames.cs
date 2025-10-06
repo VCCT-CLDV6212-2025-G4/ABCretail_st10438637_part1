@@ -1,6 +1,7 @@
 ﻿namespace ABCretail.Services
 {
-    public record StorageNames(
+    public record StorageNames
+    (
         string BlobContainer,
         string QueueName,
         string TableCustomers,
