@@ -105,7 +105,6 @@ namespace ABCretail.Controllers
         {
             if (!ModelState.IsValid)
             {
-                // rebuild lists and return
                 var rebuilt = await BuildCreateVm(vm.SelectedCustomerId, vm.SelectedProductId);
                 rebuilt.Quantity = vm.Quantity;
                 return View(rebuilt);
@@ -113,22 +112,19 @@ namespace ABCretail.Controllers
 
             try
             {
-                var order = new OrderM
-                {
-                    //  gen id 
-                    OrderId = $"ORD-{Guid.NewGuid().ToString("N")[..8]}",
-                    // RowKey of customer
-                    CustomerId = vm.SelectedCustomerId!,  
-                    // RowKey of product
-                    ProductId = vm.SelectedProductId!,   
-                    Quantity = vm.Quantity,
-                    OrderDate = DateTime.UtcNow
-                };
+                // Generate the ID we’ll use as the RowKey in the Orders table (set by the Queue Trigger)
+                var orderId = $"ORD-{Guid.NewGuid().ToString("N")[..8]}";
 
-                await _orders.AddAsync(order);
-                await _queue.SendNewOrderAsync(order.RowKey, order.CustomerId, order.ProductId, order.Quantity);
+                // IMPORTANT: do NOT write to Orders table here.
+                // Only enqueue — the queue-trigger function will create the Orders row.
+                await _queue.SendNewOrderAsync(
+                    orderId,
+                    vm.SelectedCustomerId!,   // customerId
+                    vm.SelectedProductId!,    // productId
+                    vm.Quantity               // quantity (int)
+                );
 
-                TempData["Ok"] = "Order placed.";
+                TempData["Ok"] = $"Order {orderId} queued. It will appear here once processed.";
                 return RedirectToAction(nameof(Index));
             }
             catch (Exception ex)

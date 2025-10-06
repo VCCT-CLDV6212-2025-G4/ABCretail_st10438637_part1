@@ -19,7 +19,7 @@ namespace FunctionApp_ABCRetail.Funtions
     {
         private readonly ProductBlobService _blobs;
 
-        // DI from your Startup.cs
+        
         public UploadProductImage(ProductBlobService blobs) => _blobs = blobs;
 
         public record Payload(string FileName, string ContentType, string Base64);
@@ -44,7 +44,7 @@ namespace FunctionApp_ABCRetail.Funtions
                 var bytes = Convert.FromBase64String(payload.Base64);
                 await using var ms = new MemoryStream(bytes);
 
-                // Adjusted to match the existing ProductBlobService.UploadAsync signature
+                
                 var formFile = new FormFile(ms, 0, ms.Length, "file", payload.FileName)
                 {
                     Headers = new HeaderDictionary(),

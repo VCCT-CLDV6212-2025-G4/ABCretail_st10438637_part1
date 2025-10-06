@@ -18,7 +18,7 @@ namespace ABCretail.Services
             _queue = svc.GetQueueClient(queueName);
         }
 
-        // Canonical method (used by QueueOrder HTTP function)
+        
         public async Task EnqueueAsync(OrderMessage msg, CancellationToken ct = default)
         {
             if (msg == null) throw new ArgumentNullException(nameof(msg));
@@ -28,7 +28,7 @@ namespace ABCretail.Services
             await _queue.SendMessageAsync(base64, cancellationToken: ct);
         }
 
-        // Minimal overload to match your MVC call: (orderId, customerId, productId, quantity)
+        
         public Task SendNewOrderAsync(string orderId, string customerId, string productId, int quantity, CancellationToken ct = default)
         {
             var payload = new

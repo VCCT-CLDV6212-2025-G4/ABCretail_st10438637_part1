@@ -20,8 +20,7 @@ namespace FuntionApp_ABCRetail.Functions
 
         public record OrderPayload(string? OrderId, string CustomerId, decimal Total);
 
-        // Function name changed to "QueueOrder"
-        // Route changed to /api/orders/queue (matches the name)
+        
         [FunctionName("QueueOrder")]
         public async Task<IActionResult> Run(
             [HttpTrigger(AuthorizationLevel.Function, "post", Route = "orders/queue")]
@@ -50,7 +49,7 @@ namespace FuntionApp_ABCRetail.Functions
 
                 await _queue.EnqueueAsync(msg);
 
-                return new AcceptedResult(); // 202
+                return new AcceptedResult(); 
             }
             catch (Exception ex)
             {
