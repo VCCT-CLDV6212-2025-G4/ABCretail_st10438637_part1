@@ -1,34 +1,93 @@
 ﻿@{
     ViewData["Title"] = "Upload Contract";
 }
-<h2>Upload Contract</h2>
 
-@if (TempData["Ok"] != null)
-{
-     <div style="color:green">@TempData["Ok"]</div>
-}
-@if (TempData["Err"] != null)
-{
-     <div style="color:red">@TempData["Err"]</div>
-}
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card shadow-sm">
+            <div class="card-header">
+                <h5 class="mb-0">Upload Contract</h5>
+            </div>
+            <div class="card-body">
 
-<form id="contract-upload-form"
-      asp-controller="ContractMs"
-      asp-action="Upload"
-      method="post"
-      enctype="multipart/form-data"
-      novalidate>
-    @Html.AntiForgeryToken()
+                @if (TempData["Ok"] != null)
+                {
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        @TempData["Ok"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                }
+                @if (TempData["Err"] != null)
+                {
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        @TempData["Err"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                }
 
-    <div>
-        <input type="file" name="file" id="file" accept=".pdf,.doc,.docx,.txt" />
+                <form id="contract-upload-form"
+                      asp-controller="ContractMs"
+                      asp-action="Upload"
+                      method="post"
+                      enctype="multipart/form-data"
+                      novalidate>
+                    @Html.AntiForgeryToken()
+
+                    <div class="mb-3">
+                        <label for="file" class="form-label">Choose a file</label>
+                        <input class="form-control" type="file" name="file" id="file" accept=".pdf,.doc,.docx,.txt" />
+                        <div class="form-text">Allowed: PDF, DOC, DOCX, TXT.</div>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button id="btnUpload"
+                                type="submit"
+                                class="btn btn-primary"
+                                formaction="/Contracts/Upload"
+                                formmethod="post"
+                                formenctype="multipart/form-data"
+                                disabled>
+                            <span id="spinner" class="spinner-border spinner-border-sm me-1 d-none" role="status" aria-hidden="true"></span>
+                            Upload
+                        </button>
+                        <a href="/Contracts/Upload" class="btn btn-outline-secondary">Reset</a>
+                    </div>
+                </form>
+
+            </div>
+        </div>
     </div>
+</div>
 
-    <button type="submit"
-            formaction="/Contracts/Upload"
-            formmethod="post"
-            formenctype="multipart/form-data">
-        Upload
-    </button>
-</form>
-<!-- Views/ContractMs/Upload.cshtml -->
+@section Scripts {
+    <script>
+        (() => {
+            const fileInput = document.getElementById('file');
+            const btn = document.getElementById('btnUpload');
+            const form = document.getElementById('contract-upload-form');
+            const spinner = document.getElementById('spinner');
+
+            // enable button only when a file is chosen
+            fileInput.addEventListener('change', () => {
+                btn.disabled = !fileInput.files.length;
+            });
+
+            // quick client-side check + submit UX
+            form.addEventListener('submit', (e) => {
+                if (!fileInput.files.length) { e.preventDefault(); return; }
+
+                const allowed = ['pdf','doc','docx','txt'];
+                const name = (fileInput.files[0].name || '');
+                const ext = name.split('.').pop().toLowerCase();
+                if (!allowed.includes(ext)) {
+                    e.preventDefault();
+                    alert('Only .pdf, .doc, .docx and .txt files are allowed.');
+                    return;
+                }
+
+                btn.disabled = true;
+                spinner.classList.remove('d-none');
+            }, { passive: true });
+        })();
+    </script>
+}

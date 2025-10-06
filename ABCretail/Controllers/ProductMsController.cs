@@ -23,10 +23,21 @@ namespace ABCretail.Controllers
         }
 
         // GET: ProductMs
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(string? q)
         {
-            var list = await _products.GetAllAsync();
-            return View(list);
+            var items = await _products.GetAllAsync();
+
+            if (!string.IsNullOrWhiteSpace(q))
+            {
+                items = items
+                    .Where(p =>
+                        (!string.IsNullOrEmpty(p.Name) && p.Name.Contains(q, StringComparison.OrdinalIgnoreCase)) ||
+                        (!string.IsNullOrEmpty(p.RowKey) && p.RowKey.Contains(q, StringComparison.OrdinalIgnoreCase)))
+                    .ToList();
+            }
+
+            ViewBag.Q = q;
+            return View(items);
         }
 
         // GET: ProductMs/Details/5

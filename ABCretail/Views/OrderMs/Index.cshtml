@@ -14,6 +14,7 @@
             <th>ProductId</th>
             <th class="text-end">Qty</th>
             <th>Order Date (UTC)</th>
+            <th>Status</th> <!-- added -->
             <th style="width:160px;"></th>
         </tr>
     </thead>
@@ -25,6 +26,18 @@
                 <td>@o.ProductId</td>
                 <td class="text-end">@o.Quantity</td>
                 <td>@o.OrderDate.ToString("yyyy-MM-dd HH:mm")</td>
+
+                <!-- NEW: status badge cell -->
+                <td>
+                    @{
+                        var status = string.IsNullOrWhiteSpace(o.Status) ? "Processed" : o.Status;
+                        var badge = status.Equals("Processed", System.StringComparison.OrdinalIgnoreCase) ? "bg-success"
+                        : status.Equals("Submitted", System.StringComparison.OrdinalIgnoreCase) ? "bg-warning text-dark"
+                        : "bg-secondary";
+                    }
+                    <span class="badge @badge">@status</span>
+                </td>
+
                 <td class="text-end">
                     <a class="btn btn-sm btn-outline-secondary" asp-action="Details" asp-route-id="@o.RowKey">Details</a>
                     <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@o.RowKey">Delete</a>

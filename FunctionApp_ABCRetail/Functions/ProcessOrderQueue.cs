@@ -56,7 +56,8 @@ namespace FuntionApp_ABCRetail.Functions
                     CustomerId = customer,
                     ProductId = productId,
                     Quantity = quantity,
-                    OrderDate = DateTime.UtcNow
+                    OrderDate = DateTime.UtcNow,
+                    Status = "Processed"
                 };
 
                 await _orders.AddAsync(entity);  

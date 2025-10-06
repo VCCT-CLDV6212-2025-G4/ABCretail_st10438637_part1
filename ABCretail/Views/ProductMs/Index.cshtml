@@ -7,6 +7,25 @@
     <a class="btn btn-primary" asp-action="Create">+ New Product</a>
 </div>
 
+<form method="get" class="row g-2 mb-3">
+    <div class="col">
+        <input class="form-control"
+               type="search"
+               name="q"
+               value="@ViewBag.Q"
+               placeholder="Search products by name or ID" />
+    </div>
+    <div class="col-auto">
+        <button class="btn btn-outline-primary" type="submit">Search</button>
+    </div>
+    @if (!string.IsNullOrWhiteSpace((string)ViewBag.Q ?? ""))
+    {
+        <div class="col-auto">
+            <a class="btn btn-link" href="@Url.Action("Index")">Clear</a>
+        </div>
+    }
+</form>
+
 <table class="table table-hover align-middle">
     <thead>
         <tr>

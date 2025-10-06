@@ -112,16 +112,15 @@ namespace ABCretail.Controllers
 
             try
             {
-                // Generate the ID we’ll use as the RowKey in the Orders table (set by the Queue Trigger)
+                
                 var orderId = $"ORD-{Guid.NewGuid().ToString("N")[..8]}";
 
-                // IMPORTANT: do NOT write to Orders table here.
-                // Only enqueue — the queue-trigger function will create the Orders row.
+                
                 await _queue.SendNewOrderAsync(
                     orderId,
-                    vm.SelectedCustomerId!,   // customerId
-                    vm.SelectedProductId!,    // productId
-                    vm.Quantity               // quantity (int)
+                    vm.SelectedCustomerId!,   
+                    vm.SelectedProductId!,    
+                    vm.Quantity               
                 );
 
                 TempData["Ok"] = $"Order {orderId} queued. It will appear here once processed.";
