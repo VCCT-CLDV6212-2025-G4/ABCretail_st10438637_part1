@@ -8,9 +8,11 @@ using Microsoft.EntityFrameworkCore;
 using ABCretail.Data;
 using ABCretail.Models;
 using ABCretail.Services;
+using ABCretail.Filters;
 
 namespace ABCretail.Controllers
 {
+    [SessionAuth]
     public class OrderMsController : Controller
     {
         private readonly OrdersTableService _orders;

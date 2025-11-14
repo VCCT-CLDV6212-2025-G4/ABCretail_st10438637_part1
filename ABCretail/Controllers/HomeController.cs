@@ -1,11 +1,13 @@
 using System.Diagnostics;
-using System.Threading.Tasks;              
+using System.Threading.Tasks;
+using ABCretail.Filters;
 using ABCretail.Models;
 using ABCretail.Services;                 
 using Microsoft.AspNetCore.Mvc;
 
 namespace ABCretail.Controllers
 {
+    [SessionAuth]
     public class HomeController : Controller
     {
         private readonly ILogger<HomeController> _logger;

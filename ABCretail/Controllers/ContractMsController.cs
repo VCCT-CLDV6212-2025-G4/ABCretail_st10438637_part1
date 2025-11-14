@@ -1,9 +1,11 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using ABCretail.Services;
+using ABCretail.Filters;
 
 namespace ABCretail.Controllers
 {
     [Route("Contracts")]
+    [SessionAuth]
     public class ContractMsController : Controller
     {
         private readonly ContractFileService _files;

@@ -5,6 +5,7 @@ using Azure.Storage.Files.Shares;
 using Microsoft.EntityFrameworkCore;
 using ABCretail.Data;
 using ABCretail.Services;
+using System;
 using Microsoft.Extensions.Azure;
 using System.Globalization;
 using Microsoft.AspNetCore.Localization;
@@ -20,9 +21,17 @@ builder.Services.AddDbContext<ABCretailContext>(options =>
 
 builder.Services.AddControllersWithViews();
 
+// Session configuration
+builder.Services.AddSession(options =>
+{
+    options.IdleTimeout = TimeSpan.FromMinutes(30);
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
+});
 
 var storageSection = builder.Configuration.GetSection("Storage");
 string cs = storageSection["connectionString"];
+
 if (string.IsNullOrWhiteSpace(cs))
 {
     throw new InvalidOperationException("Storage:connectionString is missing in appsettings.json or user secrets.");
@@ -53,6 +62,7 @@ builder.Services.AddSingleton<ProductBlobService>();
 builder.Services.AddSingleton<ContractFileService>();
 builder.Services.AddSingleton<SqlDBcontext>();          
 builder.Services.AddTransient<DatabaseHealthService>();
+builder.Services.AddTransient<LoginService>();
 
 var sa = new CultureInfo("en-ZA");
 builder.Services.Configure<RequestLocalizationOptions>(opts =>
@@ -87,11 +97,13 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting();
+app.UseSession();
 app.UseAuthorization();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}");
+    pattern: "{controller=Login}/{action=Index}/{id?}");
+
 
 
 app.Run();
