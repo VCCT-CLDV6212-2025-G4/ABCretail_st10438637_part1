@@ -50,37 +50,44 @@
         @foreach (var p in Model)
         {
             <tr>
+                <td>
+                    @if (!string.IsNullOrEmpty(p.ImageUrl))
+                    {
+                        <img src="@p.ImageUrl"
+                             alt="img"
+                             style="height:56px;width:auto;border-radius:8px;" />
+                    }
+                </td>
+                <td>@p.Name</td>
+                <td class="text-end">@p.Price.ToString("C")</td>
                 <td class="text-end">
-                    <!-- Everyone can see Details -->
+
                     <a class="btn btn-sm btn-outline-secondary"
                        asp-action="Details"
-                       asp-route-id="@p.ProductId">Details</a>
+                       asp-route-id="@p.RowKey">Details</a>
 
                     @if (isAdmin)
                     {
-                        <!-- Only Admin can edit/delete -->
                         <a class="btn btn-sm btn-outline-warning"
                            asp-action="Edit"
-                           asp-route-id="@p.ProductId">Edit</a>
+                           asp-route-id="@p.RowKey">Edit</a>
                         <a class="btn btn-sm btn-outline-danger"
                            asp-action="Delete"
-                           asp-route-id="@p.ProductId">Delete</a>
+                           asp-route-id="@p.RowKey">Delete</a>
                     }
                     else
                     {
-                        <!-- Customers can add to cart -->
                         <form asp-controller="Cart"
                               asp-action="Add"
                               method="post"
                               class="d-inline">
-                            <input type="hidden" name="productId" value="@p.ProductId" />
+                            <input type="hidden" name="productKey" value="@p.RowKey" />
                             <button type="submit" class="btn btn-sm btn-success">
                                 Add to Cart
                             </button>
                         </form>
                     }
                 </td>
-
             </tr>
         }
     </tbody>

@@ -16,6 +16,8 @@ namespace ABCretail.Controllers
             _cartService = cartService;
         }
 
+        //--------------------------------------------------------------------------------------------------//
+        // GET: /Cart
         [HttpGet]
         public async Task<IActionResult> Index()
         {
@@ -26,18 +28,22 @@ namespace ABCretail.Controllers
             return View(items);
         }
 
+        //--------------------------------------------------------------------------------------------------//
+        // POST: /Cart/Add
         [HttpPost]
-        public async Task<IActionResult> Add(int productId, int quantity = 1)
+        public async Task<IActionResult> Add(string productKey, int quantity = 1)
         {
             var userId = HttpContext.Session.GetInt32("UserId");
             if (userId == null)
                 return RedirectToAction("Index", "Login");
 
-            await _cartService.AddToCartAsync(userId.Value, productId, quantity);
+            await _cartService.AddToCartAsync(userId.Value, productKey, quantity);
             return RedirectToAction("Index", "ProductMs");
         }
 
 
+        //--------------------------------------------------------------------------------------------------//
+        // POST: /Cart/Remove
         [HttpPost]
         public async Task<IActionResult> Remove(int cartItemId)
         {

@@ -12,7 +12,7 @@ using ABCretail.Filters;
 
 namespace ABCretail.Controllers
 {
-    [SessionAuth]
+    [SessionAuth("Admin")]
     public class OrderMsController : Controller
     {
         private readonly OrdersTableService _orders;
