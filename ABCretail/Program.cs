@@ -63,6 +63,8 @@ builder.Services.AddSingleton<ContractFileService>();
 builder.Services.AddSingleton<SqlDBcontext>();          
 builder.Services.AddTransient<DatabaseHealthService>();
 builder.Services.AddTransient<LoginService>();
+builder.Services.AddTransient<CartService>();
+
 
 var sa = new CultureInfo("en-ZA");
 builder.Services.Configure<RequestLocalizationOptions>(opts =>

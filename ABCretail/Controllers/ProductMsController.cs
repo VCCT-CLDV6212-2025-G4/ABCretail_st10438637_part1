@@ -18,6 +18,7 @@ namespace ABCretail.Controllers
         private readonly ProductTableService _products;
         private readonly ProductBlobService _images;
 
+        
         public ProductMsController(ProductTableService products, ProductBlobService images)
         {
             _products = products;
@@ -63,6 +64,7 @@ namespace ABCretail.Controllers
         //------------------------------------------------------------------------------------------------//
         // GET: ProductMs/Create
         [HttpGet]
+        [SessionAuth("Admin")]
         public IActionResult Create()
         {
             return View();
@@ -73,6 +75,7 @@ namespace ABCretail.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [SessionAuth("Admin")]
         public async Task<IActionResult> Create([Bind("Name,Description,Price")] ProductM productM, IFormFile? imageFile)
         {
             if (!ModelState.IsValid)
@@ -105,6 +108,8 @@ namespace ABCretail.Controllers
 
         //------------------------------------------------------------------------------------------------//
         // GET: ProductMs/Edit/5
+        [HttpGet]
+        [SessionAuth("Admin")]
         public async Task<IActionResult> Edit(string id)
         {
             if (string.IsNullOrWhiteSpace(id))
@@ -126,6 +131,7 @@ namespace ABCretail.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [SessionAuth("Admin")]
         public async Task<IActionResult> Edit(string id, [Bind("ProductId,Name,Description,Price,ImageUrl,PartitionKey,RowKey,ETag")] ProductM productM, IFormFile? imageFile)
         {
             if (id != productM.RowKey)
@@ -160,6 +166,8 @@ namespace ABCretail.Controllers
 
         //------------------------------------------------------------------------------------------------//
         // GET: ProductMs/Delete/5
+        [HttpGet]
+        [SessionAuth("Admin")]
         public async Task<IActionResult> Delete(string id)
         {
             if (string.IsNullOrWhiteSpace(id))
@@ -180,6 +188,7 @@ namespace ABCretail.Controllers
         // POST: ProductMs/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
+        [SessionAuth("Admin")]
         public async Task<IActionResult> DeleteConfirmed(string id)
         {
             await _products.DeleteAsync(id);   

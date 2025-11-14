@@ -5,7 +5,7 @@ using ABCretail.Filters;
 namespace ABCretail.Controllers
 {
     [Route("Contracts")]
-    [SessionAuth]
+    [SessionAuth("Admin")]
     public class ContractMsController : Controller
     {
         private readonly ContractFileService _files;
