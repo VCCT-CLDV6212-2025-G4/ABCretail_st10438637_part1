@@ -51,7 +51,8 @@ builder.Services.AddSingleton<OrdersTableService>();
 builder.Services.AddSingleton<OrdersQueueService>();
 builder.Services.AddSingleton<ProductBlobService>();
 builder.Services.AddSingleton<ContractFileService>();
-
+builder.Services.AddSingleton<SqlDBcontext>();          
+builder.Services.AddTransient<DatabaseHealthService>();
 
 var sa = new CultureInfo("en-ZA");
 builder.Services.Configure<RequestLocalizationOptions>(opts =>
@@ -66,6 +67,7 @@ builder.Services.AddAzureClients(clientBuilder =>
     clientBuilder.AddQueueServiceClient(builder.Configuration["StorageConnection:queueServiceUri"]!).WithName("StorageConnection");
     clientBuilder.AddTableServiceClient(builder.Configuration["StorageConnection:tableServiceUri"]!).WithName("StorageConnection");
 });
+
 
 
 var app = builder.Build();
